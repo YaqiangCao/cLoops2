@@ -1,0 +1,451 @@
+2025-07-30 16:52:35 wheel  INFO     installing to build/bdist.linux-x86_64/wheel
+2025-07-30 16:52:35 wheel  INFO     creating build/bdist.linux-x86_64/wheel/cLoops2-0.0.5.dist-info/WHEEL
+2025-07-30 16:52:35 wheel  INFO     creating '/tmp/pip-wheel-tqu04c9v/cLoops2-0.0.5-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/__init__.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/agg.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/ano.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/blockDBSCAN.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/cDBSCAN2.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/cLoops2.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/callCisLoops.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/callDiffLoops.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/callDomains.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/callPeaks.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/callTransLoops.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/cmat.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/comp.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/ds.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/dump.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/est.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/estDis.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/estSim.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/filter.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/findTargets.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/geo.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/io.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/montage.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/norm.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/plot.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/qc.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/quant.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/settings.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/stat.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2/utils.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/4CPre.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/anoPeaks.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/compareComp.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/compareDom.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getBedpeFBed.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getDI.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getFRiF.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getIS.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getIntDensity.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getLocalIDS.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getPETsAno.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getSS.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getSigDist.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getSigEnrich.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/hicpro2bedpe.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/juicerLong2bedpe.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/mergeDomains.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/plotDiffHeatmap.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/showAggVPs.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/tow.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/tracPre.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/tracPre2.py'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/LICENSE'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/METADATA'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/WHEEL'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/entry_points.txt'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/top_level.txt'
+2025-07-30 16:52:35 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/RECORD'
+2025-07-30 16:52:35 wheel  INFO     removing build/bdist.linux-x86_64/wheel
+2026-07-01 14:19:07 root   INFO     running install
+2026-07-01 14:19:07 root   INFO     running build
+2026-07-01 14:19:07 root   INFO     running build_py
+2026-07-01 14:19:07 root   INFO     copying cLoops2/comp.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/__init__.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/norm.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/cmat.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/blockDBSCAN.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/utils.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/settings.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/montage.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/plot.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/stat.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/callCisLoops.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/geo.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/callTransLoops.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/callDomains.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/quant.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/cDBSCAN2.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/findTargets.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/ano.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/io.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/callPeaks.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/estSim.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/ds.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/estDis.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/est.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/agg.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/qc.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/filter.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/dump.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/callDiffLoops.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     copying cLoops2/cLoops2.py -> build/lib/cLoops2
+2026-07-01 14:19:07 root   INFO     running build_scripts
+2026-07-01 14:19:07 root   INFO     creating build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/getSigDist.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/compareComp.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/getPETsAno.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/tracPre.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/mergeDomains.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/getIntDensity.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/compareDom.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/getSS.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/tracPre2.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/4CPre.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/getLocalIDS.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/tow.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/showAggVPs.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/getFRiF.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/getDI.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/getIS.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/getBedpeFBed.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/plotDiffHeatmap.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/anoPeaks.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying scripts/juicerLong2bedpe.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/getSigEnrich.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     copying and adjusting scripts/hicpro2bedpe.py -> build/scripts-3.12
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/getSigDist.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/compareComp.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/getPETsAno.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/tracPre.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/mergeDomains.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/getIntDensity.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/compareDom.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/getSS.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/tracPre2.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/4CPre.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/getLocalIDS.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/tow.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/showAggVPs.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/getFRiF.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/getDI.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/getIS.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/getBedpeFBed.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/plotDiffHeatmap.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/anoPeaks.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/getSigEnrich.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     changing mode of build/scripts-3.12/hicpro2bedpe.py from 664 to 775
+2026-07-01 14:19:07 root   INFO     running install_lib
+2026-07-01 14:19:07 root   INFO     creating /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/comp.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/__init__.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/norm.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/cmat.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/blockDBSCAN.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/utils.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/settings.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/montage.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/plot.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/stat.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/callCisLoops.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/geo.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/callTransLoops.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/callDomains.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/quant.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/cDBSCAN2.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/findTargets.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/ano.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/io.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/callPeaks.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/estSim.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/ds.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/estDis.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/est.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/agg.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/qc.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/filter.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/dump.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/callDiffLoops.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     copying build/lib/cLoops2/cLoops2.py -> /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/comp.py to comp.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/__init__.py to __init__.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/norm.py to norm.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/cmat.py to cmat.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/blockDBSCAN.py to blockDBSCAN.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/utils.py to utils.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/settings.py to settings.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/montage.py to montage.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/plot.py to plot.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/stat.py to stat.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/callCisLoops.py to callCisLoops.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/geo.py to geo.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/callTransLoops.py to callTransLoops.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/callDomains.py to callDomains.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/quant.py to quant.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/cDBSCAN2.py to cDBSCAN2.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/findTargets.py to findTargets.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/ano.py to ano.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/io.py to io.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/callPeaks.py to callPeaks.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/estSim.py to estSim.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/ds.py to ds.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/estDis.py to estDis.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/est.py to est.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/agg.py to agg.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/qc.py to qc.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/filter.py to filter.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/dump.py to dump.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/callDiffLoops.py to callDiffLoops.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     byte-compiling /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2/cLoops2.py to cLoops2.cpython-312.pyc
+2026-07-01 14:19:07 root   INFO     running install_egg_info
+2026-07-01 14:19:07 root   INFO     running egg_info
+2026-07-01 14:19:07 root   INFO     writing cLoops2.egg-info/PKG-INFO
+2026-07-01 14:19:07 root   INFO     writing dependency_links to cLoops2.egg-info/dependency_links.txt
+2026-07-01 14:19:07 root   INFO     writing entry points to cLoops2.egg-info/entry_points.txt
+2026-07-01 14:19:07 root   INFO     writing requirements to cLoops2.egg-info/requires.txt
+2026-07-01 14:19:07 root   INFO     writing top-level names to cLoops2.egg-info/top_level.txt
+2026-07-01 14:19:07 root   INFO     reading manifest file 'cLoops2.egg-info/SOURCES.txt'
+2026-07-01 14:19:07 root   INFO     reading manifest template 'MANIFEST.in'
+2026-07-01 14:19:07 root   WARNING  no previously-included directories found matching 'example'
+2026-07-01 14:19:07 root   WARNING  no previously-included directories found matching 'dist'
+2026-07-01 14:19:07 root   WARNING  no previously-included directories found matching 'pngs'
+2026-07-01 14:19:07 root   WARNING  no previously-included directories found matching 'backup'
+2026-07-01 14:19:07 root   WARNING  no previously-included directories found matching 'build'
+2026-07-01 14:19:07 root   INFO     adding license file 'LICENSE'
+2026-07-01 14:19:07 root   INFO     writing manifest file 'cLoops2.egg-info/SOURCES.txt'
+2026-07-01 14:19:07 root   INFO     Copying cLoops2.egg-info to /data/caoy7/miniforge3/envs/ryder/lib/python3.12/site-packages/cLoops2-0.0.5-py3.12.egg-info
+2026-07-01 14:19:07 root   INFO     running install_scripts
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/getSigDist.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/compareComp.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/getPETsAno.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/tracPre.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/mergeDomains.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/getIntDensity.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/compareDom.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/getSS.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/tracPre2.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/4CPre.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/getLocalIDS.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/tow.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/showAggVPs.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/getFRiF.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/getDI.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/getIS.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/getBedpeFBed.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/plotDiffHeatmap.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/anoPeaks.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/juicerLong2bedpe.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/getSigEnrich.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     copying build/scripts-3.12/hicpro2bedpe.py -> /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/getSigDist.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/compareComp.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/getPETsAno.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/tracPre.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/mergeDomains.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/getIntDensity.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/compareDom.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/getSS.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/tracPre2.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/4CPre.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/getLocalIDS.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/tow.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/showAggVPs.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/getFRiF.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/getDI.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/getIS.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/getBedpeFBed.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/plotDiffHeatmap.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/anoPeaks.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/juicerLong2bedpe.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/getSigEnrich.py to 775
+2026-07-01 14:19:07 root   INFO     changing mode of /data/caoy7/miniforge3/envs/ryder/bin/hicpro2bedpe.py to 775
+2026-07-01 14:19:07 root   INFO     Installing cLoops2 script to /data/caoy7/miniforge3/envs/ryder/bin
+2026-07-20 10:17:10 wheel  INFO     installing to build/bdist.linux-x86_64/wheel
+2026-07-20 10:17:10 wheel  INFO     creating build/bdist.linux-x86_64/wheel/cLoops2-0.0.5.dist-info/WHEEL
+2026-07-20 10:17:10 wheel  INFO     creating '/tmp/pip-wheel-ciea8_9o/cLoops2-0.0.5-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/__init__.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/agg.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/ano.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/blockDBSCAN.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/cDBSCAN2.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/cLoops2.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/callCisLoops.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/callDiffLoops.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/callDomains.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/callPeaks.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/callTransLoops.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/cmat.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/comp.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/ds.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/dump.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/est.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/estDis.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/estSim.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/filter.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/findTargets.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/geo.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/io.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/montage.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/norm.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/plot.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/qc.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/quant.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/settings.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/stat.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2/utils.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/4CPre.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/anoPeaks.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/compareComp.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/compareDom.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getBedpeFBed.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getDI.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getFRiF.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getIS.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getIntDensity.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getLocalIDS.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getPETsAno.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getSS.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getSigDist.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getSigEnrich.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/hicpro2bedpe.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/juicerLong2bedpe.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/mergeDomains.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/plotDiffHeatmap.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/showAggVPs.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/tow.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/tracPre.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/tracPre2.py'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/LICENSE'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/METADATA'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/WHEEL'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/entry_points.txt'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/top_level.txt'
+2026-07-20 10:17:10 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/RECORD'
+2026-07-20 10:17:10 wheel  INFO     removing build/bdist.linux-x86_64/wheel
+2026-07-31 11:14:28 wheel  INFO     installing to build/bdist.linux-x86_64/wheel
+2026-07-31 11:14:28 wheel  INFO     creating build/bdist.linux-x86_64/wheel/cLoops2-0.0.5.dist-info/WHEEL
+2026-07-31 11:14:28 wheel  INFO     creating '/tmp/pip-wheel-jrrxprqc/cLoops2-0.0.5-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/__init__.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/agg.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/ano.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/blockDBSCAN.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/cDBSCAN2.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/cLoops2.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/callCisLoops.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/callDiffLoops.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/callDomains.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/callPeaks.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/callTransLoops.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/cmat.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/comp.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/ds.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/dump.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/est.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/estDis.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/estSim.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/filter.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/findTargets.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/geo.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/io.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/montage.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/norm.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/plot.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/qc.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/quant.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/settings.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/stat.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2/utils.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/4CPre.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/anoPeaks.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/compareComp.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/compareDom.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getBedpeFBed.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getDI.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getFRiF.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getIS.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getIntDensity.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getLocalIDS.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getPETsAno.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getSS.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getSigDist.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getSigEnrich.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/hicpro2bedpe.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/juicerLong2bedpe.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/mergeDomains.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/plotDiffHeatmap.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/showAggVPs.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/tow.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/tracPre.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/tracPre2.py'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/LICENSE'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/METADATA'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/WHEEL'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/entry_points.txt'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/top_level.txt'
+2026-07-31 11:14:28 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/RECORD'
+2026-07-31 11:14:28 wheel  INFO     removing build/bdist.linux-x86_64/wheel
+2026-07-31 23:14:31 wheel  INFO     installing to build/bdist.linux-x86_64/wheel
+2026-07-31 23:14:31 wheel  INFO     creating build/bdist.linux-x86_64/wheel/cLoops2-0.0.5.dist-info/WHEEL
+2026-07-31 23:14:31 wheel  INFO     creating '/tmp/pip-wheel-5ulogi4k/cLoops2-0.0.5-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/__init__.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/agg.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/ano.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/blockDBSCAN.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/cDBSCAN2.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/cLoops2.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/callCisLoops.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/callDiffLoops.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/callDomains.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/callPeaks.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/callTransLoops.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/cmat.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/comp.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/ds.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/dump.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/est.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/estDis.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/estSim.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/filter.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/findTargets.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/geo.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/io.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/montage.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/norm.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/plot.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/qc.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/quant.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/settings.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/stat.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2/utils.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/4CPre.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/anoPeaks.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/compareComp.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/compareDom.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getBedpeFBed.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getDI.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getFRiF.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getIS.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getIntDensity.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getLocalIDS.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getPETsAno.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getSS.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getSigDist.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/getSigEnrich.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/hicpro2bedpe.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/juicerLong2bedpe.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/mergeDomains.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/plotDiffHeatmap.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/showAggVPs.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/tow.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/tracPre.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.data/scripts/tracPre2.py'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/LICENSE'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/METADATA'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/WHEEL'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/entry_points.txt'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/top_level.txt'
+2026-07-31 23:14:31 wheel  INFO     adding 'cLoops2-0.0.5.dist-info/RECORD'
+2026-07-31 23:14:31 wheel  INFO     removing build/bdist.linux-x86_64/wheel

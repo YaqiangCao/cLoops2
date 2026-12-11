@@ -318,7 +318,7 @@ def combineIxys(key,fixys,outdir,keep=1):
     @param key: str, such as chr1-chr1
     @param fixys: list of str, .ixy file paths
     @param outdir: str, output directory
-    @param keep: int, how many to keep for same location
+    @param keep: int, maximum copies per coordinate pair; 0 retains all copies
     """
     mat = {}
     for f in fixys:
@@ -329,14 +329,11 @@ def combineIxys(key,fixys,outdir,keep=1):
                 mat[nt] = 0
             mat[nt] += 1
     nmat = []
-    vs = 0
-    for k,v in mat.items():
-        vs += v
-        if keep >0:
-            for i in range(min(v,keep)):
-                nmat.append(k)
-        else:
-            nmat.append(k)
+    for coordinates, count in mat.items():
+        if keep != 0:
+            count = min(count, max(1, keep))
+        for _ in range(count):
+            nmat.append(coordinates)
     del mat
     nmat = np.array(nmat)
     fout = os.path.join(outdir,key+".ixy")
@@ -363,7 +360,7 @@ def combineDirs(dirs,fout,logger,keep=1,cpu=1):
             if k not in ds["cis"]:
                 ds["cis"][k] = []
             ds["cis"][k].append(v["ixy"])
-        for k, f in meta["data"]["trans"].items():
+        for k, v in meta["data"]["trans"].items():
             if k not in ds["trans"]:
                 ds["trans"][k] = []
             ds["trans"][k].append(v["ixy"])

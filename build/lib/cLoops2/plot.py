@@ -565,7 +565,7 @@ def plotCoverage(ax, ys, colori=1, label="", vmin=None, vmax=None,
     if len(ys) > lencut:
         ys = getBinMean(ys, lencut)
     xs = np.arange(len(ys))
-    ax.plot(xs, ys, color=colors[colori], label=label, linewidth=0)
+    #ax.plot(xs, ys, color=colors[colori], label=label, linewidth=0)
     ax.fill_between(np.arange(len(ys)), 0, ys, color=colors[colori], alpha=0.8)
     ax.set_xticklabels([])
     ax.set_xlim([np.min(xs), np.max(xs)])
@@ -581,7 +581,8 @@ def plotCoverage(ax, ys, colori=1, label="", vmin=None, vmax=None,
     ax.set_yticklabels([str(vmin), str(vmax)])
     ax.set_ylim([vmin,vmax])
     ax.tick_params(axis='both', which='major', labelsize=4)
-    ax.legend(fontsize=6, fancybox=False, frameon=False)
+    #ax.legend(fontsize=6, fancybox=False, frameon=False)
+    ax.text(len(ys) / 2, (vmax-vmin)/2, label, fontsize=6)
     return ax
 
 

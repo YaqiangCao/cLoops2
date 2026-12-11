@@ -1,4 +1,4 @@
-#!/home/caoy7/anaconda2/envs/vince/bin/python
+#!python
 #--coding:utf-8 --
 """
 """
