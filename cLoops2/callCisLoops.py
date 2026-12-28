@@ -50,9 +50,11 @@ from cLoops2.plot import plotIntraCut
 from cLoops2.geo import checkLoopOverlap, combineLoops
 from cLoops2.io import parseIxy, ixy2pet, loops2juiceTxt, loops2washuTxt, updateJson, loops2txt, loops2ucscTxt, loops2NewWashuTxt
 
+import logging
+from cLoops2.blockDBSCAN import blockDBSCAN as DBSCAN
+
 #gloabl settings
-logger = None
-DBSCAN = None
+logger = logging.getLogger("cLoops2")
 
 
 def runCisDBSCANLoops(fixy, eps, minPts, cut=0, mcut=-1):

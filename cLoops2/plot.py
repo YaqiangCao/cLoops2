@@ -61,7 +61,7 @@ def plotGmmEst(dis, ps, eps, fout):
     """
     fig, axs = pylab.subplots(1, 2, figsize=(4, 2.75), sharey=True)
     #raw PETs
-    sns.kdeplot(dis, ax=axs[0], shade=True, color=colors[2])
+    sns.kdeplot(dis, ax=axs[0], fill=True, color=colors[2])
     axs[0].set_ylabel("Density")
     axs[0].set_title("Raw")
     #gmm infered PETs
@@ -72,12 +72,12 @@ def plotGmmEst(dis, ps, eps, fout):
         nsa, nsb = nsb, nsa
     sns.kdeplot(dis[nsa],
                 ax=axs[1],
-                shade=True,
+                fill=True,
                 color=colors[0],
                 label="potential peak PETs")  #colors from the cLoops2.settings
     sns.kdeplot(dis[nsb],
                 ax=axs[1],
-                shade=True,
+                fill=True,
                 color=colors[1],
                 label="potential loop PETs")  #colors from the cLoops2.settings
     axs[1].legend()
@@ -151,12 +151,12 @@ def plotIntraCut(di, ds, cut, log=True, prefix="test"):
     fig, ax = pylab.subplots()
     sns.kdeplot(di,
                 ax=ax,
-                shade=True,
+                fill=True,
                 label="inter-ligation PETs:%s" % len(di),
                 color=colors[0])
     sns.kdeplot(ds,
                 ax=ax,
-                shade=True,
+                fill=True,
                 label="self-ligation PETs:%s" % len(ds),
                 color=colors[1])
     ax.axvline(np.log2(cut),
@@ -965,7 +965,7 @@ def plotMatHeatmap(
         axi += 1
         ax = fig.add_subplot(gs[axi])
         #plot the arch and annotate the PETs support the loop
-        plotLoops(ax, loops, nchrom,start,end,xy2=xy2,loopCut=loopCut)
+        plotLoops(ax, loops, nchrom, start, end, xy2=None, loopCut=loopCut)
         
     #plot genomic features
     for i, bed in enumerate(beds):
@@ -1270,7 +1270,7 @@ def plotPETsArches(
         ax = fig.add_subplot(gs[axi])
         #plot the arch and annotate the PETs support the loop
         #get the minal PETs number as linewidth 1,others are fold
-        plotLoops(ax, loops, nchrom,start,end,xy2=xy2,loopCut=loopCut)
+        plotLoops(ax, loops, nchrom, start, end, xy2=None, loopCut=loopCut)
        
     #plot genomic features
     for i, bed in enumerate(beds):
@@ -1488,7 +1488,7 @@ def plotPETsScatter(
         ax = fig.add_subplot(gs[axi])
         #plot the arch and annotate the PETs support the loop
         #get the minal PETs number as linewidth 1,others are fold
-        plotLoops(ax, loops, nchrom,start,end,xy2=xy2,loopCut=loopCut)
+        plotLoops(ax, loops, nchrom, start, end, xy2=None, loopCut=loopCut)
        
     #plot genomic features
     for i, bed in enumerate(beds):
@@ -1627,7 +1627,7 @@ def plotProfiles(
         axi += 1
         ax = fig.add_subplot(gs[axi])
         #plot the arch for loops, all same width
-        plotLoops(ax, loops, nchrom,start,end,xy2=xy2,loopCut=loopCut)
+        plotLoops(ax, loops, nchrom, start, end, xy2=None, loopCut=loopCut)
 
     #plot genomic features
     for i, bed in enumerate(beds):

@@ -33,11 +33,8 @@ def isTool(name):
     ---
     True or False
     """
-    from distutils.spawn import find_executable
-    if find_executable(name) is not None:
-        return True
-    else:
-        return False
+    from shutil import which
+    return which(name) is not None
 
 
 def timer(func, REPEATS=5):

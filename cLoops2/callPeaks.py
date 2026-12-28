@@ -45,8 +45,10 @@ from cLoops2.blockDBSCAN import blockDBSCAN as DBSCAN
 #from cLoops2.cmat import get1DSig
 from cLoops2.cmat import get1DSigPE as get1DSig
 
+import logging
+
 #gloabl settings
-logger = None
+logger = logging.getLogger("cLoops2")
 
 def getSplitMat(mat,splitExt):
     """
@@ -436,7 +438,7 @@ def selSigPeaks(key, peaks):
             mpeaks.append(n[0])
         else:
             #confirmed through check examples from different eps
-            mpeaks = sorted( mpeaks, key=lambda peak: peak.density, reverse=True)
+            n = sorted(n, key=lambda peak: peak.density, reverse=True)
             mpeaks.append(n[0])
     #for a larger peaks overlapped two not-joint peaks, there will be missed. So get these peaks back.
     n = len(mpeaks)

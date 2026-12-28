@@ -82,7 +82,7 @@ def readBed(f):
         line = line.split("\n")[0].split("\t")
         if len(line) < 3:
             continue
-        if len(line) > 3 and line[3] != "." or line[3] != "":
+        if len(line) > 3 and line[3] != "." and line[3] != "":
             k = line[3]
         else:
             k = "|".join(line[:3])

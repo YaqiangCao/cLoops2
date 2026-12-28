@@ -46,8 +46,10 @@ def xy2dict(mat, s=-1, e=-1, r=5000):
     #add the max value to maintain the same shape of matrix across data
     nx = int((e - s) / r)
     ny = int((e - s) / r)
-    if nx not in nmat or ny not in nmat[nx]:
+    if nx not in nmat:
         nmat[nx] = {ny: 0}
+    elif ny not in nmat[nx]:
+        nmat[nx][ny] = 0
     return nmat
 
 
@@ -70,13 +72,15 @@ def dict2mat(nmat):
     data, row, col = [], [], []
     for nx in nmat.keys():
         for ny in nmat[nx].keys():
-            #create the symetric matrix
-            data.append(nmat[nx][ny])
+            #create the symetric matrix without doubling diagonal entries
+            val = nmat[nx][ny]
+            data.append(val)
             row.append(nx)
             col.append(ny)
-            data.append(nmat[nx][ny])
-            row.append(ny)
-            col.append(nx)
+            if nx != ny:
+                data.append(val)
+                row.append(ny)
+                col.append(nx)
     cmat = csr_matrix((data, (row, col)))
     return cmat
 
@@ -106,11 +110,12 @@ def getExpMat(xy, shape, start, end, r, repeats=5):
     shape is () shape from the observed matrix.
     r is resolution
     """
+    xy = xy.copy()
     mat = []
     i = 0
     while i < repeats:
-        a = xy[:, 0]
-        b = xy[:, 1]
+        a = xy[:, 0].copy()
+        b = xy[:, 1].copy()
         np.random.shuffle(a)
         np.random.shuffle(b)
         xy[:, 0] = a

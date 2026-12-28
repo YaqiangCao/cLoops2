@@ -76,7 +76,7 @@ def getGmmLabelsEps(dis, n_components=2):
     #dis = np.log2(dis)
     ds = dis.reshape(dis.shape[0], 1)
     cvs = ['spherical', 'tied', 'diag', 'full']  #covariance types
-    lowest_bic = np.infty
+    lowest_bic = np.inf
     clf = None
     for cv in cvs:
         gmm = GMM(n_components=n_components,
@@ -360,8 +360,8 @@ def estSf(cs, ts, cpu=1):
                                          fit_intercept=False)
     lra.fit(x_train, y_train)
     lrb.fit(x_train, y_train)
-    sfa = lra.coef_[0]
-    sfb = lrb.coef_
+    sfa = float(np.asarray(lra.coef_).ravel()[0])
+    sfb = float(np.asarray(lrb.coef_).ravel()[0])
     xv = np.array([ t[0] for t in x_vali])
     ypa = xv * sfa 
     ypb = xv * sfb
@@ -370,10 +370,10 @@ def estSf(cs, ts, cpu=1):
     maea = MAE(y_vali, ypa)
     maeb = MAE(y_vali, ypb)
     if maea < maeb:
-        sf = lra.coef_[0]
+        sf = sfa
         lr = lra
     else:
-        sf = lrb.coef_
+        sf = sfb
         lr = lrb
     """
     #plot function used for debug
@@ -474,8 +474,12 @@ def getSampBins(f, binSize, cut=0, mcut=-1, repeats=3, tol=5):
     for ratio in tqdm(np.arange(0.05, 1, 0.05)):
         rs[ratio] = {}
         for rep in range(repeats):
-            nmat = mat[np.random.choice(mat.shape[0], int(mat.shape[0] *
-                                                          ratio)), :]
+            nmat = mat[
+                np.random.choice(
+                    mat.shape[0], int(mat.shape[0] * ratio), replace=False
+                ),
+                :,
+            ]
             ns = {}
             for x, y in nmat:
                 x = int((x - minC) / binSize)

@@ -226,8 +226,8 @@ class Circos(object):
                                       alpha=alpha)
                 i = i + 1
             else:
-                self.pax.fill_between([ets, ete], [rad, rad], [rad + h],
-                                      rad + h,
+                self.pax.fill_between([ets, ete], [rad, rad],
+                                      [rad + h, rad + h],
                                       color=color,
                                       alpha=alpha)
 

@@ -394,7 +394,7 @@ def ixy2bdg(
     @param pe: bool, whether to treat paired-end tags as single end, set to True for ChIP-seq, ATAC-seq
     """
     if not os.path.exists(d):
-        logger.error("%s not exists. return." % op.dir)
+        logger.error("%s not exists. return." % d)
         return
     fout = fout + ".bdg"
     if os.path.isfile(fout):
