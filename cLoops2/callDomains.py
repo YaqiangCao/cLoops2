@@ -43,6 +43,9 @@ def calcSS(f, bs=20000, winSize=500000, cut=0,mcut=-1):
     print(
         "caculating from %s to %s of %s bins for segregation score with bin size of %s and window size of %s"
         % (start, end, bins, bs,winSize))
+    # Precompute log2(x + 1) once on sparse nonzeros (since log2(0 + 1) == 0)
+    log_mat = mat.tocsr(copy=True)
+    log_mat.data = np.log2(log_mat.data + 1.0)
     rs = []
     ss = []
     for i in tqdm(range(bins)):
@@ -52,16 +55,20 @@ def calcSS(f, bs=20000, winSize=500000, cut=0,mcut=-1):
         #releative position in contact matrix
         s = int( (s - matstart)/bs )
         e = int( (e - matstart)/bs ) +1
-        nmat = mat[s:e,s:e].toarray()
-        #previous 
-        #nmat = getObsMat(mat, s, e, bs)
-        nmat = np.log2(nmat + 1)
-        nmat = np.corrcoef(nmat)
-        nmat = np.nan_to_num(nmat)
-        nmat = nmat[int(nmat.shape[0] / 2) + 1:, :int(nmat.shape[1] / 2)]
-        nmat[nmat < 0] = 0
-        s = nmat.mean()
-        ss.append(s)
+        nmat = log_mat[s:e, s:e].toarray()
+        half = nmat.shape[0] // 2
+        # Compute only the bottom-left cross-correlation block (exact match to corrcoef[half+1:, :half])
+        top = nmat[:half]
+        bot = nmat[half + 1:]
+        top_c = top - top.mean(axis=1, keepdims=True)
+        bot_c = bot - bot.mean(axis=1, keepdims=True)
+        top_n = np.linalg.norm(top_c, axis=1)
+        bot_n = np.linalg.norm(bot_c, axis=1)
+        denom = np.outer(bot_n, top_n)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            corr = np.where(denom > 0, np.dot(bot_c, top_c.T) / denom, 0.0)
+        corr[corr < 0] = 0.0
+        ss.append(corr.mean())
         r = [key[0], x, x + bs]
         rs.append(r)
     ss = np.array(ss)

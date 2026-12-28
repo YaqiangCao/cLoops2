@@ -34,25 +34,21 @@ from cLoops2.io import ixy2pet, parseIxy, writeNewJson, parseBed2Peaks, parseTxt
 
 def stichRegions(rs, gap=1):
     """
-    Stich 1D regions with specified gap size. 
+    Stich 1D regions with specified gap size via O(R log R) sort-and-sweep merging.
     """
-    cov = set()
-    for r in rs:
-        cov.update(range(r[0], r[1] + 1))
-    cov = list(cov)
-    cov.sort()
+    if not rs:
+        return []
+    intervals = sorted((r[0], r[1]) for r in rs)
     nrs = []
-    i = 0
-    while i < len(cov) - 1:
-        for j in range(i + 1, len(cov)):
-            if cov[j] - cov[j - 1] > gap:
-                break
-            else:
-                continue
-        start = cov[i]
-        end = cov[j - 1]
-        nrs.append([start, end])
-        i = j  #update search start
+    cur_s, cur_e = intervals[0]
+    for s, e in intervals[1:]:
+        if s - cur_e <= gap:
+            if e > cur_e:
+                cur_e = e
+        else:
+            nrs.append([cur_s, cur_e])
+            cur_s, cur_e = s, e
+    nrs.append([cur_s, cur_e])
     return nrs
 
 

@@ -95,28 +95,26 @@ def runDBSCANPeaks(fixy, eps, minPts, cut=0,mcut=-1,split=False,splitExt=50):
         key[0], eps, minPts)
     logger.info(report)
     db = DBSCAN(mat, eps, minPts)
-    labels = pd.Series(db.labels)
-    mat = pd.DataFrame(mat[:, 1:].astype("int"),
-                       index=mat[:, 0],
-                       columns=["X", "Y"])
-    nlabels = set(labels.values)
+    xs_col = mat[:, 1]
+    ys_col = mat[:, 2]
+    clusters = {}
+    for pid, label in db.labels.items():
+        if label in clusters:
+            clusters[label].append(pid)
+        else:
+            clusters[label] = [pid]
     #collect clusters
-    for label in nlabels:
-        los = list(labels[labels == label].index)
-        sub = mat.loc[los, :]
-        if int(np.min(sub["X"])) == int(np.max(sub["X"])) or int(
-                np.min(sub["Y"])) == int(np.max(sub["Y"])):
+    for label, los in clusters.items():
+        idx = np.asarray(los, dtype=np.int64)
+        sub_x = xs_col[idx]
+        sub_y = ys_col[idx]
+        x_start = int(sub_x.min())
+        x_end = int(sub_x.max())
+        y_start = int(sub_y.min())
+        y_end = int(sub_y.max())
+        if x_start == x_end or y_start == y_end:
             continue
-        x_start = int(np.min(sub["X"]))
-        x_end = int(np.max(sub["X"]))
-        if x_start == x_end:
-            x_end += 1
-        y_start = int(np.min(sub["Y"]))
-        y_end = int(np.max(sub["Y"]))
-        if y_start == y_end:
-            y_end += 1
-        #if x_end >= y_start and len(los) >= minPts:  #overlaped anchors
-        if x_end + eps >= y_start and len(los) >= minPts:
+        if x_end + eps >= y_start and idx.size >= minPts:
             #overlaped anchors are peaks
             #define peaks
             peak = Peak()
@@ -125,7 +123,7 @@ def runDBSCANPeaks(fixy, eps, minPts, cut=0,mcut=-1,split=False,splitExt=50):
             peak.end = y_end
             peak.length = peak.end - peak.start + 1
             peaks.append(peak)
-            readS += len(los)
+            readS += idx.size
     #report = "%s \t Clustering %s finished. Estimated %s PETs in candidate %s peaks. \n" % ( datetime.now(), key[0], readS, len(peaks))
     #sys.stderr.write(report)
     report = "Clustering %s finished. Estimated %s PETs in candidate %s peaks." % (

@@ -419,42 +419,47 @@ def ixy2bdg(
     with open(fout, "w") as f:
         for fin in fs:
             print("converting %s" % fin)
-            key, mat = parseIxy(fin, cut=cut,mcut=mcut)
-            #obtain coverage
-            cov = []
-            for t in tqdm(mat):
-                if pe: #not interacting data, only normal paired-end, used for ChIC-seq, ATAC-seq.
-                    a = (max([0, t[0] - ext]), t[1] + ext)
-                    cov = addCov(cov, a)
-                else:
-                    a = (max([0, t[0] - ext]), t[0] + ext)
-                    cov = addCov(cov, a)
-                    b = (max([0, t[1] - ext]), t[1] + ext)
-                    cov = addCov(cov, b)
-            #write the bedGraph file use the step vector
+            key, mat = parseIxy(fin, cut=cut, mcut=mcut)
+            if len(mat) == 0:
+                continue
+            mat_arr = np.asarray(mat, dtype=np.int64)
+            if pe:
+                starts = np.maximum(0, mat_arr[:, 0] - ext)
+                ends = mat_arr[:, 1] + ext
+            else:
+                starts = np.concatenate((
+                    np.maximum(0, mat_arr[:, 0] - ext),
+                    np.maximum(0, mat_arr[:, 1] - ext),
+                ))
+                ends = np.concatenate((
+                    mat_arr[:, 0] + ext,
+                    mat_arr[:, 1] + ext,
+                ))
+            valid_iv = ends > starts
+            starts = starts[valid_iv]
+            ends = ends[valid_iv]
+            if starts.size == 0:
+                continue
+            max_end = int(ends.max())
+            diff = np.zeros(max_end + 1, dtype=np.int32)
+            np.add.at(diff, starts, 1)
+            np.add.at(diff, ends, -1)
+            cov = np.cumsum(diff[:-1])
+            del diff
+            # write the bedGraph file using vectorized run-length change points
             print("writting %s to bedGraph" % key[0])
-            i = 0
-            while i < len(cov) - 1:
-                if cov[i] == False:  #find the non 0 start
-                    i += 1
-                    continue
-                j = i+1
-                while j < len(cov) - 1:
-                    if cov[j] != cov[i]:
-                        break
-                    j += 1
-                """
-                for j in range(i + 1, len(cov)):  #find the same value stop
-                    if cov[j] != cov[i]:
-                        break
-                """
-                v = cov[i] / 1.0 / tot * 10**6
-                v = "%.3f"%v
-                line = [key[0], i, j - 1, v]
-                f.write("\t".join(list(map(str, line))) + "\n")
-                if j == len(cov) - 1:
-                    break
-                i = j
+            scale = 1e6 / float(tot)
+            change_pts = np.flatnonzero(cov[1:] != cov[:-1]) + 1
+            run_starts = np.concatenate(([0], change_pts))
+            run_ends = np.concatenate((change_pts, [cov.size]))
+            run_vals = cov[run_starts]
+            nz = run_vals > 0
+            chrom_name = key[0]
+            lines = [
+                "%s\t%d\t%d\t%.3f\n" % (chrom_name, int(rs), int(re), float(rv) * scale)
+                for rs, re, rv in zip(run_starts[nz], run_ends[nz], run_vals[nz])
+            ]
+            f.writelines(lines)
             del cov
     logger.info("Converting to bedGraph track %s finished." % fout)
 

@@ -34,30 +34,32 @@ def checkPeakOverlap(peaka, peakb, margin=None):
 
 def stichPeaks(peaks, margin=1):
     """
-    Stich close peaks based on postion array. Peaks are all in the same chromosome
+    Stich close peaks via O(P log P) sort-and-sweep merging. Peaks are all in the same chromosome.
     """
-    cov = set()
-    for i, peak in enumerate(peaks):
-        cov.update(range(peak.start, peak.end + 1))
-    cov = list(cov)
-    cov.sort()
+    if not peaks:
+        return []
+    chrom = peaks[0].chrom
+    intervals = sorted((p.start, p.end) for p in peaks)
     npeaks = []
-    i = 0
-    while i < len(cov) - 1:
-        for j in range(i + 1, len(cov)):
-            if cov[j] - cov[j - 1] > margin:
-                break
-            else:
-                continue
-        #print(i,j,len(cov[i:j]),cov[j-1],cov[j]) #used for debug
-        #peak = peaks[0].chrom
-        peak = Peak()
-        peak.chrom = peaks[0].chrom
-        peak.start = cov[i]
-        peak.end = cov[j - 1]
-        peak.length = cov[j - 1] - cov[i] + 1
-        npeaks.append(peak)
-        i = j  #update search start
+    cur_s, cur_e = intervals[0]
+    for s, e in intervals[1:]:
+        if s - cur_e <= margin:
+            if e > cur_e:
+                cur_e = e
+        else:
+            peak = Peak()
+            peak.chrom = chrom
+            peak.start = cur_s
+            peak.end = cur_e
+            peak.length = cur_e - cur_s + 1
+            npeaks.append(peak)
+            cur_s, cur_e = s, e
+    peak = Peak()
+    peak.chrom = chrom
+    peak.start = cur_s
+    peak.end = cur_e
+    peak.length = cur_e - cur_s + 1
+    npeaks.append(peak)
     return npeaks
 
 

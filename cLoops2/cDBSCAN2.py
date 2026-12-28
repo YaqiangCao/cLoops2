@@ -2,6 +2,7 @@
 """
 """
 import bisect
+import heapq
 
 
 class cDBSCAN:
@@ -89,7 +90,8 @@ class cDBSCAN:
             else:
                 #sparse cell
                 Gtype[index] = 0
-        #get pt orders
+        #get pt orders and precompute sorted axis coordinate arrays for O(log n) bisect
+        Gpos = {'x': {}, 'y': {}}
         noisecell = []
         for index in Grid:
             noiseflag = all([
@@ -103,6 +105,8 @@ class cDBSCAN:
                 continue
             Gorder['x'][index].sort(key=lambda x: x[0])
             Gorder['y'][index] = sorted(Grid[index], key=lambda x: x[1])
+            Gpos['x'][index] = [p[0] for p in Gorder['x'][index]]
+            Gpos['y'][index] = [p[1] for p in Gorder['y'][index]]
         #remove noise cell
         for index in noisecell:
             del Grid[index]
@@ -110,6 +114,7 @@ class cDBSCAN:
         self.Grid = Grid
         self.Gtype = Gtype
         self.Gorder = Gorder
+        self.Gpos = Gpos
 
     def queryGrid(self):
         clusterId = 0
@@ -138,11 +143,13 @@ class cDBSCAN:
                 else:
                     #skip this cell if no core pt found
                     continue
-            #Breadth First Search
-            while len(border_pts) > 0:
-                nindex = sorted(border_pts.keys())[0]
-                #print nindex
-                #print sorted(border_pts.keys())
+            #Breadth First Search using min-heap for O(C log C) border order
+            border_heap = list(border_pts.keys())
+            heapq.heapify(border_heap)
+            while border_pts:
+                nindex = heapq.heappop(border_heap)
+                if nindex not in border_pts:
+                    continue
                 ncell = self.Grid[nindex]
                 if self.Gtype[nindex] == 1:
                     #crowded cell process
@@ -151,7 +158,8 @@ class cDBSCAN:
                         p[-1] = clusterId
                     clusters[clusterId].extend(ncell)
                     self.updatePtDict(border_pts,
-                                      self.getCrowdedCellNeighbor(nindex))
+                                      self.getCrowdedCellNeighbor(nindex),
+                                      heap=border_heap)
                 elif self.Gtype[nindex] == 0:
                     #sparse cell process
                     adjacent_pts, flag = self.getSparseCellNeighbor(
@@ -162,7 +170,8 @@ class cDBSCAN:
                             if p[-1] == -1:
                                 p[-1] = clusterId
                                 clusters[clusterId].append(p)
-                        self.updatePtDict(border_pts, adjacent_pts)
+                        self.updatePtDict(border_pts, adjacent_pts,
+                                          heap=border_heap)
                     else:
                         #all queried pt are border pt in cluster
                         for p in border_pts[nindex]:
@@ -345,37 +354,35 @@ class cDBSCAN:
                     flag = True
         return totalresult, flag
 
-    def updatePtDict(self, dictA, dictB, checkPt=False):
+    def updatePtDict(self, dictA, dictB, checkPt=False, heap=None):
         #update dictA by adding items from dictB to dictA
         for index, pts in dictB.items():
             if checkPt:
                 pts = [x for x in pts if x[-1] == -1]
             if pts:
                 if index in dictA:
-                    pre_ids = [x[-2] for x in dictA[index]]
-                    #for p in pts:
-                    #    if p[-2] not in pre_ids:
-                    #        dictA[index].append(p)
+                    pre_ids = {x[-2] for x in dictA[index]}
                     dictA[index].extend(
                         [x for x in pts if x[-2] not in pre_ids])
                 else:
                     dictA[index] = pts
+                    if heap is not None:
+                        heapq.heappush(heap, index)
 
     def binSearchAdjPt(self, index, q_pt, axis, delta):
-        #binary search
-        #p
+        #binary search using precomputed sorted coordinates
         pts = self.Gorder[axis][index]
         if delta == 0:
             return pts
         axispos = self.axisindex[axis]
-        posarray = [p[axispos] for p in pts]
+        posarray = self.Gpos[axis][index]
         xpos = q_pt[axispos] + self.eps * delta
         if delta == 1:
-            index = bisect.bisect_right(posarray, xpos)
-            return pts[0:index]
+            idx = bisect.bisect_right(posarray, xpos)
+            return pts[0:idx]
         elif delta == -1:
-            index = bisect.bisect_left(posarray, xpos)
-            return pts[index:]
+            idx = bisect.bisect_left(posarray, xpos)
+            return pts[idx:]
 
     def overlapPtList(self, ptlistA, ptlistB):
         ptdictA = {x[-2]: x for x in ptlistA}
