@@ -51,29 +51,36 @@ def runTransDBSCANLoops(fixy, eps, minPts):
         datetime.now(), key[0], key[1], eps, minPts)
     sys.stderr.write(report)
     db = DBSCAN(mat, eps, minPts)
-    labels = pd.Series(db.labels)
-    mat = pd.DataFrame(mat[:, 1:].astype("int"),
-                       index=mat[:, 0],
-                       columns=["X", "Y"])
-    nlabels = set(labels.values)
+    xs_col = mat[:, 1].astype(np.int64)
+    ys_col = mat[:, 2].astype(np.int64)
+    clusters = {}
+    for pid, label in db.labels.items():
+        if label in clusters:
+            clusters[label].append(pid)
+        else:
+            clusters[label] = [pid]
     #collect clusters
-    for label in nlabels:
-        los = list(labels[labels == label].index)
+    for label, los in clusters.items():
         loopReads.extend(los)
-        sub = mat.loc[los, :]
-        if int(np.min(sub["X"])) == int(np.max(sub["X"])) or int(
-                np.min(sub["Y"])) == int(np.max(sub["Y"])):
+        idx = np.asarray(los, dtype=np.int64)
+        sub_x = xs_col[idx]
+        sub_y = ys_col[idx]
+        x_start = int(sub_x.min())
+        x_end = int(sub_x.max())
+        y_start = int(sub_y.min())
+        y_end = int(sub_y.max())
+        if x_start == x_end or y_start == y_end:
             continue
         #define loops
         loop = Loop()
-        loop.rab = sub.shape[0]
+        loop.rab = idx.size
         loop.chromX = key[0]
         loop.chromY = key[1]
-        loop.x_start = int(np.min(sub["X"]))
-        loop.x_end = int(np.max(sub["X"]))
+        loop.x_start = x_start
+        loop.x_end = x_end
         loop.x_center = (loop.x_start + loop.x_end) / 2
-        loop.y_start = int(np.min(sub["Y"]))
-        loop.y_end = int(np.max(sub["Y"]))
+        loop.y_start = y_start
+        loop.y_end = y_end
         loop.y_center = (loop.y_start + loop.y_end) / 2
         loop.distance = -1
         loop.cis = False

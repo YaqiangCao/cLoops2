@@ -76,9 +76,9 @@ def mahalanobis(mat):
     invCov = np.linalg.inv(cov)
     #center 
     center = np.mean(mat, axis=0)
-    #mahalanobis distance
+    #mahalanobis distance in O(N * D^2) time and O(N * D) memory
     mu = mat - center
-    dis = np.dot( np.dot(mu,invCov), mu.T ).diagonal()
+    dis = np.einsum("ij,ij->i", np.dot(mu, invCov), mu)
     #Chi-square test p-values for detecting outliers 
     ps = 1 - chi2.cdf(dis, mat.shape[1]-1)
     return dis, ps
@@ -106,9 +106,9 @@ def twoPassesMDTest(data, pcut=0.01):
     #center
     center = np.mean(ndata.values, axis=0)
 
-    #mahalanobis distance for all data
+    #mahalanobis distance for all data in O(N * D^2) time and O(N * D) memory
     mu = data.values - center
-    dis = np.dot(np.dot(mu, invCov), mu.T).diagonal()
+    dis = np.einsum("ij,ij->i", np.dot(mu, invCov), mu)
     #Chi-square test p-values for detecting outliers from all data
     ps = 1 - chi2.cdf(dis, data.shape[1] - 1)
 

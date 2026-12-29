@@ -87,28 +87,36 @@ def runCisDBSCANLoops(fixy, eps, minPts, cut=0, mcut=-1):
         key[0], key[1], eps, minPts, cut)
     logger.info(report)
     db = DBSCAN(mat, eps, minPts)
-    labels = pd.Series(db.labels)
-    mat = pd.DataFrame(mat[:, 1:].astype("int"),
-                       index=mat[:, 0],
-                       columns=["X", "Y"])
-    nlabels = set(labels.values)
+    # O(N) grouping by cluster label directly on NumPy arrays (replaces O(K * N) pandas scan)
+    xs_col = mat[:, 1].astype(np.int64)
+    ys_col = mat[:, 2].astype(np.int64)
+    clusters = {}
+    for pid, label in db.labels.items():
+        if label in clusters:
+            clusters[label].append(pid)
+        else:
+            clusters[label] = [pid]
     #collect clusters
-    for label in nlabels:
-        los = list(labels[labels == label].index)
-        sub = mat.loc[los, :]
-        if int(np.min(sub["X"])) == int(np.max(sub["X"])) or int(
-                np.min(sub["Y"])) == int(np.max(sub["Y"])):
+    for label, los in clusters.items():
+        idx = np.asarray(los, dtype=np.int64)
+        sub_x = xs_col[idx]
+        sub_y = ys_col[idx]
+        x_start = int(sub_x.min())
+        x_end = int(sub_x.max())
+        y_start = int(sub_y.min())
+        y_end = int(sub_y.max())
+        if x_start == x_end or y_start == y_end:
             continue
         #define loops
         loop = Loop()
-        loop.rab = sub.shape[0]
+        loop.rab = idx.size
         loop.chromX = key[0]
         loop.chromY = key[1]
-        loop.x_start = int(np.min(sub["X"]))
-        loop.x_end = int(np.max(sub["X"]))
+        loop.x_start = x_start
+        loop.x_end = x_end
         loop.x_center = (loop.x_start + loop.x_end) / 2
-        loop.y_start = int(np.min(sub["Y"]))
-        loop.y_end = int(np.max(sub["Y"]))
+        loop.y_start = y_start
+        loop.y_end = y_end
         loop.y_center = (loop.y_start + loop.y_end) / 2
         loop.cis = True
         loop.distance = abs(loop.y_center - loop.x_center)
@@ -184,20 +192,16 @@ def getPerRegions(loop, xy, win=5):
     sb = (loop.y_end - loop.y_start) / 2
     nas, nbs = [], []
     step = (sa + sb) / 2
-    #the permutated region all PET ids
-    start = min([ca - win * step - sa, cb - win * step - sb])
-    end = max([ca + win * step + sa, cb + win * step + sb])
-    ps = list(xy.queryPeak(start, end))
-    nmat = xy.mat[ps, ]
-    nxy = XY(nmat[:, 0], nmat[:, 1])
-    # the PET id in the permutated regions
+    # Query the already-indexed XY directly without rebuilding a sub-XY per loop
     for i in range(0 - win, win + 1):
         if i == 0:
             continue
-        niva = [max([0, ca + i * step - sa]), max([0, ca + i * step + sa])]
-        nivb = [max([0, cb + i * step - sb]), max([0, cb + i * step + sb])]
-        nas.append(nxy.queryPeak(niva[0], niva[1]))
-        nbs.append(nxy.queryPeak(nivb[0], nivb[1]))
+        niva_0 = max(0, ca + i * step - sa)
+        niva_1 = max(0, ca + i * step + sa)
+        nivb_0 = max(0, cb + i * step - sb)
+        nivb_1 = max(0, cb + i * step + sb)
+        nas.append(xy.queryPeak(niva_0, niva_1))
+        nbs.append(xy.queryPeak(nivb_0, nivb_1))
     return nas, nbs
 
 
@@ -426,26 +430,25 @@ def selSigLoops(key, loops):
 
 def getAllAnchors(loops, margin=1):
     """
-    Get the genomic set of all anchors.
+    Get the genomic set of all anchors via O(L log L) sort-and-sweep merging.
     """
-    cov = set()
+    intervals = []
     for loop in loops:
-        cov.update(range(loop.x_start, loop.x_end + 1))
-        cov.update(range(loop.y_start, loop.y_end + 1))
-    cov = list(cov)
-    cov.sort()
+        intervals.append((loop.x_start, loop.x_end))
+        intervals.append((loop.y_start, loop.y_end))
+    if not intervals:
+        return []
+    intervals.sort()
     anchors = []
-    i = 0
-    while i < len(cov) - 1:
-        for j in range(i + 1, len(cov)):
-            if cov[j] - cov[j - 1] > margin:
-                break
-            else:
-                continue
-        start = cov[i]
-        end = cov[j - 1]
-        anchors.append([start, end])
-        i = j  #update search start
+    cur_s, cur_e = intervals[0]
+    for s, e in intervals[1:]:
+        if s - cur_e <= margin:
+            if e > cur_e:
+                cur_e = e
+        else:
+            anchors.append([cur_s, cur_e])
+            cur_s, cur_e = s, e
+    anchors.append([cur_s, cur_e])
     return anchors
 
 

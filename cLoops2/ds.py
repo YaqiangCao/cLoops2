@@ -150,43 +150,39 @@ class XY(object):
         xs and ys should be the same length.
         (x,y) is the locatation for a PET.
         """
-        self.number = len(xs)
-        x2i, y2i = {}, {}
-        for i, x in enumerate(xs):
-            x2i.setdefault(x, []).append(i)
-        for i, y in enumerate(ys):
-            y2i.setdefault(y, []).append(i)
-        self.mat = np.array( [[xs[i],ys[i]] for i in range(len(xs)) ] ) #orgianl 
-        self.xs = np.sort(np.array(xs)) #sorted xs
-        self.ys = np.sort(np.array(ys)) #sorted ys
-        self.x2i = x2i #original index for values
-        self.y2i = y2i
+        xs_arr = np.asarray(xs)
+        ys_arr = np.asarray(ys)
+        self.number = len(xs_arr)
+        self.mat = np.column_stack((xs_arr, ys_arr)) if self.number else np.empty((0, 2), dtype=xs_arr.dtype)
+        self._x_order = np.argsort(xs_arr, kind="mergesort")
+        self._y_order = np.argsort(ys_arr, kind="mergesort")
+        self.xs = xs_arr[self._x_order]
+        self.ys = ys_arr[self._y_order]
 
-    def _query(self, cor, cor2i, left, right):
+    def _query(self, cor, order, left, right):
         """
         For a sorted one-dimension numpy array, query the points id in a region.
         """
-        ps = set()
         l_idx = np.searchsorted(cor, left, side="left")
         r_idx = np.searchsorted(cor, right, side="right")
-        for i in range(l_idx, r_idx):
-            ps.update(cor2i[cor[i]])
-        return ps
+        if l_idx >= r_idx:
+            return set()
+        return set(order[l_idx:r_idx].tolist())
 
     def queryPeak(self, left, right):
         """
         Get the all index for points in a region, only one end is enough.
         """
-        xps = self._query(self.xs, self.x2i, left, right)
-        yps = self._query(self.ys, self.y2i, left, right)
+        xps = self._query(self.xs, self._x_order, left, right)
+        yps = self._query(self.ys, self._y_order, left, right)
         return xps.union(yps)
 
     def queryPeakBoth(self, left, right):
         """
         Get the PETs that both ends with in the peak.
         """
-        xps = self._query(self.xs, self.x2i, left, right)
-        yps = self._query(self.ys, self.y2i, left, right)
+        xps = self._query(self.xs, self._x_order, left, right)
+        yps = self._query(self.ys, self._y_order, left, right)
         return xps.intersection(yps)
 
     def queryLoop(self, lefta, righta, leftb, rightb):

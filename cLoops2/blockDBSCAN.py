@@ -4,6 +4,10 @@
 """
 
 
+from collections import deque
+import numpy as np
+
+
 class blockDBSCAN:
     """
     The major class of the blockDBSCAN algorithm, belong to CAO Yaqiang & CHEN Zhaoxiong.
@@ -25,117 +29,103 @@ class blockDBSCAN:
         self.minPts = minPts
         #: cell width, city block distance
         self.cw = self.eps
+        self._grid_dist_cache = {}
         #: build the square index for quick neighbor search
         self.buildGrids(mat)
-        #: get the points for all neighbors
-        self.buildGridNeighbors()
         #: remove noise grids
         self.removeNoiseGrids()
-        #: get the points for all neighbors
-        self.buildGridNeighbors()
         #: convert grids into points
         self.centerGrids()
         #: get the clusters
         self.callClusters()
         self.getLabels()
-        del self.Gs, self.Gs2, self.Gs3, self.ps
+        del self.Gs, self.Gs3, self.ps, self._grid_dist_cache
 
     def getDist(self, x, y):
         """
         Basic function 1, city block distance funciton.
         """
-        d = abs(x[0] - y[0]) + abs(x[1] - y[1])
-        return d
+        return abs(x[0] - y[0]) + abs(x[1] - y[1])
 
     def getNearbyGrids(self, cell):
         """
         Basic funciton 2, 9 grid as searching neghbors, grid width is eps.
         """
-        x, y = cell[0], cell[1]
-        #keys = [(x, y),
-        keys = [(x, y - 1), (x, y + 1), (x - 1, y), (x + 1, y), (x - 1, y - 1),
-                (x - 1, y + 1), (x + 1, y - 1), (x + 1, y + 1)]
-        #keys = [(x, y), (x, y - 1), (x, y + 1), (x - 1, y), (x - 1, y - 1),
-        #        (x - 1, y + 1), (x + 1, y), (x + 1, y - 1), (x + 1, y + 1),
-        #        (x, y + 2), (x, y - 2), (x + 1, y + 2), (x + 1, y - 2),
-        #        (x - 1, y + 2), (x - 1, y - 2), (x + 2, y), (x + 2, y + 1),
-        #        (x + 2, y - 1), (x - 2, y), (x - 2, y + 1), (x - 2, y - 1)]
-        ncells = []
-        for key in keys:
-            if key in self.Gs:
-                ncells.append(key)
-        return ncells
+        x, y = cell
+        gs = self.Gs
+        keys = (
+            (x, y - 1), (x, y + 1), (x - 1, y), (x + 1, y),
+            (x - 1, y - 1), (x - 1, y + 1), (x + 1, y - 1), (x + 1, y + 1),
+        )
+        return [key for key in keys if key in gs]
 
     def buildGrids(self, mat):
         """
         Algorithm 1: Construct the grids.
         @param mat: the raw or normalized [pointId,X,Y] data matrix
         """
-        minX, minY = mat[0][1], mat[0][2]
-        for t in mat:
-            minX = min([minX, t[1]])
-            minY = min([minY, t[2]])
+        arr = np.asarray(mat)
+        pids = arr[:, 0]
+        xs = arr[:, 1]
+        ys = arr[:, 2]
+        minX = xs.min()
+        minY = ys.min()
+        nxs = ((xs - minX) / self.cw).astype(np.int64) + 1
+        nys = ((ys - minY) / self.cw).astype(np.int64) + 1
         Gs = {}
         ps = {}
-        for d in mat:
-            nx = int((d[1] - minX) / self.cw) + 1
-            ny = int((d[2] - minY) / self.cw) + 1
-            Gs.setdefault((nx, ny), []).append(d[0])
-            #last elements marks the class, initially -1 as noise
-            ps[d[0]] = [d[1], d[2], nx, ny, -1]
+        for pid, x, y, nx, ny in zip(
+            pids.tolist(), xs.tolist(), ys.tolist(), nxs.tolist(), nys.tolist()
+        ):
+            cell = (nx, ny)
+            if cell in Gs:
+                Gs[cell].append(pid)
+            else:
+                Gs[cell] = [pid]
+            ps[pid] = (x, y)
         self.Gs, self.ps = Gs, ps
-
-    def buildGridNeighbors(self):
-        """
-        Algorithm 2 : Grid index with all neighbor points.
-        """
-        Gs2 = {}
-        for cell in self.Gs.keys():
-            nps = []
-            nps.extend(self.Gs[cell])
-            for cellj in self.getNearbyGrids(cell):
-                nps.extend(self.Gs[cellj])
-            Gs2[cell] = nps
-        self.Gs2 = Gs2
 
     def removeNoiseGrids(self):
         """
         Algorithm 3: Remove noise grid according to KNN and get the obvious core points and core grids.
         """
-        #: noise cells without neighbors
-        tode = set()
-        #: noise cells with neighbors
+        gs = self.Gs
+        min_pts = self.minPts
         tode2 = set()
-        for cell in self.Gs.keys():
-            if len(self.Gs2[cell]) < self.minPts:
+        for cell, pids in gs.items():
+            total = len(pids)
+            if total < min_pts:
+                for cellj in self.getNearbyGrids(cell):
+                    total += len(gs[cellj])
+                    if total >= min_pts:
+                        break
+            if total < min_pts:
                 tode2.add(cell)
-        #KNN to noise cells with neighbors
+        tode = []
         for cell in tode2:
-            cells = self.getNearbyGrids(cell)
-            ncells = set(cells) & tode2
-            #all neighbor cells are noise
-            if len(cells) == len(ncells):
-                tode.add(cell)
+            if all(nb in tode2 for nb in self.getNearbyGrids(cell)):
+                tode.append(cell)
+        ps = self.ps
         for cell in tode:
-            for p in self.Gs[cell]:
-                del self.ps[p]
-            del self.Gs[cell]
+            for p in gs[cell]:
+                del ps[p]
+            del gs[cell]
 
     def centerGrids(self):
         """
         Algorithm 4: convert each grid into a point, and then cluster grids.
         """
         Gs3 = {}
-        for cell in self.Gs.keys():
-            pids = self.Gs[cell]
-            ps = []
-            x, y = 0, 0
+        ps = self.ps
+        for cell, pids in self.Gs.items():
+            x = 0.0
+            y = 0.0
             for pid in pids:
-                x += self.ps[pid][0]
-                y += self.ps[pid][1]
-            x = x / len(pids)
-            y = y / len(pids)
-            Gs3[cell] = [x, y, len(pids), -1]
+                px, py = ps[pid]
+                x += px
+                y += py
+            n = len(pids)
+            Gs3[cell] = [x / n, y / n, n, -1]
         self.Gs3 = Gs3
 
     def callClusters(self):
@@ -144,27 +134,26 @@ class blockDBSCAN:
         """
         #: clustering id, noise is -2 and unclassified point is -1.
         clusterId = 0
-        keys = sorted( self.Gs3.items(),key=lambda k: k[1][2],reverse=True )
-        keys = [k[0] for k in keys]
+        keys = [
+            k[0]
+            for k in sorted(
+                self.Gs3.items(), key=lambda k: k[1][2], reverse=True
+            )
+        ]
         for key in keys:
             if self.Gs3[key][-1] == -1:
                 if self.expandCluster(key, clusterId):
                     clusterId += 1
 
-    def getLabels(self, ):
+    def getLabels(self):
         #remove the noise and unclassified points
-        cs = {}
-        #label each point
-        for c in self.Gs3.keys():  #visit each cell
-            if self.Gs3[c][-1] == -2:
-                continue
-            cid = self.Gs3[c][-1]
-            for p in self.Gs[c]:
-                cs.setdefault(cid, []).append(p)
         labels = {}
-        for c, ps in cs.items():
-            for p in ps:
-                labels[p] = c
+        for c, info in self.Gs3.items():
+            cid = info[-1]
+            if cid == -2:
+                continue
+            for p in self.Gs[c]:
+                labels[p] = cid
         self.labels = labels
 
     def expandCluster(self, pointKey, clusterId):
@@ -181,31 +170,62 @@ class blockDBSCAN:
             self.Gs3[pointKey][-1] = -2
             return False
         else:
+            gs3 = self.Gs3
             for key in seeds:
-                self.Gs3[key][-1] = clusterId
-            while len(seeds) > 0:
-                currentP = seeds.pop(0)
+                gs3[key][-1] = clusterId
+            queue = deque(seeds)
+            while queue:
+                currentP = queue.popleft()
                 result, near_sum = self.regionQuery(currentP)
                 if near_sum < self.minPts:
                     continue
                 if len(result) >= 2:
                     for key in result[1:]:
-                        if self.Gs3[key][-1] in [ -1, -2]:
-                            self.Gs3[key][-1] = clusterId
-                            seeds.append(key)
+                        if gs3[key][-1] in (-1, -2):
+                            gs3[key][-1] = clusterId
+                            queue.append(key)
             return True
 
     def getGridDist(self, keya, keyb):
         """
+        Check if any point in cell keya is within L1 distance eps of any point in cell keyb.
         """
-        flag = False
-        for p in self.Gs[keya]:
-            x = (self.ps[p][0], self.ps[p][1])
-            for q in self.Gs[keyb]:
-                y = (self.ps[q][0], self.ps[q][1])
-                if self.getDist(x, y) <= self.eps:
-                    return True
-        return False
+        pair = (keya, keyb) if keya < keyb else (keyb, keya)
+        cached = self._grid_dist_cache.get(pair)
+        if cached is not None:
+            return cached
+        ps = self.ps
+        eps = self.eps
+        pa = self.Gs[keya]
+        pb = self.Gs[keyb]
+        if len(pa) * len(pb) <= 64:
+            pts_b = [ps[q] for q in pb]
+            for p in pa:
+                px, py = ps[p]
+                for qx, qy in pts_b:
+                    if abs(px - qx) + abs(py - qy) <= eps:
+                        self._grid_dist_cache[pair] = True
+                        return True
+            self._grid_dist_cache[pair] = False
+            return False
+        arr_a = np.array([ps[p] for p in pa], dtype=np.float64)
+        arr_b = np.array([ps[q] for q in pb], dtype=np.float64)
+        # Bounding-box L1 quick rejection
+        dx = max(0.0, arr_a[:, 0].min() - arr_b[:, 0].max(), arr_b[:, 0].min() - arr_a[:, 0].max())
+        dy = max(0.0, arr_a[:, 1].min() - arr_b[:, 1].max(), arr_b[:, 1].min() - arr_a[:, 1].max())
+        if dx + dy > eps:
+            self._grid_dist_cache[pair] = False
+            return False
+        # Exact chunked vectorized L1 check
+        found = False
+        for i in range(0, len(arr_a), 64):
+            chunk = arr_a[i : i + 64]
+            d = np.abs(chunk[:, 0:1] - arr_b[:, 0]) + np.abs(chunk[:, 1:2] - arr_b[:, 1])
+            if np.any(d <= eps):
+                found = True
+                break
+        self._grid_dist_cache[pair] = found
+        return found
 
     def regionQuery(self, pointKey):
         """
@@ -215,20 +235,16 @@ class blockDBSCAN:
         @return: list
         """
         p = self.Gs3[pointKey]
-        x = (p[0], p[1])
-        #scan square and get nearby points.
+        px, py = p[0], p[1]
+        eps = self.eps
+        gs3 = self.Gs3
         result = [pointKey]
         psum = p[2]
         for q in self.getNearbyGrids(pointKey):
-            if q == pointKey :
+            if q == pointKey:
                 continue
-            qq = self.Gs3[q]
-            y = (qq[0], qq[1])
-            if self.getDist(x, y) <= self.eps:
+            qq = gs3[q]
+            if abs(px - qq[0]) + abs(py - qq[1]) <= eps or self.getGridDist(pointKey, q):
                 result.append(q)
                 psum += qq[2]
-            else:
-                if self.getGridDist(pointKey, q):
-                    result.append(q)
-                    psum += qq[2]
         return result, psum
