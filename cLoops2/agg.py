@@ -34,7 +34,7 @@ from tqdm import tqdm
 from joblib import Parallel, delayed
 from scipy.stats import zscore
 from matplotlib.colors import ListedColormap
-from scipy.ndimage.interpolation import rotate  #rotate the domain
+from scipy.ndimage import rotate  #rotate the domain
 from mpl_toolkits.axes_grid1.inset_locator import inset_axes
 
 #cLoops2
@@ -946,12 +946,10 @@ def getATwoAnchors(key,
     mats = np.array(mats)
     if oneD:
         ss = get1DSigMat(xy, nrs, bins=oneBins)
-        #reverse some of them
+        #reverse some of them (row-wise, not column-wise)
         for i in range(ss.shape[0]):
             if nloops[i].x_center > nloops[i].y_center:
-                s = ss[i]
-                s = s[::-1]
-                ss[i] = s
+                ss.iloc[i] = ss.iloc[i].values[::-1]
     else:
         ss = None
     return mats, ss, cabs

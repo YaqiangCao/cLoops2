@@ -45,8 +45,8 @@ def pre(dirs, cut, mcut):
     chroms = {}
     #for all samples find the
     for dir in dirs:
-        sample = dir.split("/")[-1]
-        metaf = dir + "/petMeta.json"
+        sample = os.path.basename(os.path.normpath(dir))
+        metaf = os.path.join(dir, "petMeta.json")
         meta = json.loads(open(metaf).read())
         for k, v in meta["data"]["cis"].items():
             if k not in chroms:
@@ -62,8 +62,8 @@ def pre(dirs, cut, mcut):
                 chroms[k]["end"] = e
     #just in case some samples do not have the chrom
     for dir in dirs:
-        sample = dir.split("/")[-1]
-        metaf = dir + "/petMeta.json"
+        sample = os.path.basename(os.path.normpath(dir))
+        metaf = os.path.join(dir, "petMeta.json")
         meta = json.loads(open(metaf).read())
         for k in chroms.keys():
             if k not in meta["data"]["cis"]:
@@ -173,7 +173,7 @@ def getPCAFlattenVector(key,
             mat = np.array([])
         mat = xy2dict(mat, s=start, e=end, r=r)
         mat = dict2mat(mat)
-        mat = mat.todense()
+        mat = mat.toarray()
         if i == 0:
             amat = mat
         else:
@@ -187,10 +187,13 @@ def getPCAFlattenVector(key,
     #PCA flatten vector
     obsVec = {}
     for sample, fixy in tqdm(samples.items()):
-        key, mat = parseIxy(fixy, cut=cut, mcut=mcut)
+        if fixy is not None:
+            key, mat = parseIxy(fixy, cut=cut, mcut=mcut)
+        else:
+            mat = np.array([])
         mat = xy2dict(mat, s=start, e=end, r=r)
         mat = dict2mat(mat)
-        mat = mat.todense()
+        mat = mat.toarray()
         mat = pca.transform(mat)
         obsVec[sample] = mat.flatten()
     return obsVec

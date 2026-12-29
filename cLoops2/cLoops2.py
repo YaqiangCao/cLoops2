@@ -3260,8 +3260,8 @@ def main():
 
             #get the k-distance
             dis = []
-            ds = Parallel(n_jobs=cliParser.cpu,backend="multiprocessing")(
-                delayed(getKDis)(f, cliParser.knn, cliParser.cut,cliParser.mcut) for f in fs)
+            ds = Parallel(n_jobs=cliParser.cpu, backend="multiprocessing")(
+                delayed(getKDis)(f, cliParser.knn, cliParser.cut, cpu=1) for f in fs)
             for d in ds:
                 if d is not None:
                     dis.extend(d)

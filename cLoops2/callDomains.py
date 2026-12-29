@@ -168,7 +168,7 @@ def quantifyDom(f, doms, tot,cut=0,mcut=-1,strict=False,tcut=1000):
     if mat.shape[0] == 0:
         print(
             "No PETs found in %s maybe due to distance cutoff for PET > %s <%s." %
-            (fixy, cut,mcut))
+            (f, cut, mcut))
         return None, None
     #mean density of the chromosome
     md = mat.shape[0] / (np.max(mat)-np.min(mat))

@@ -119,7 +119,7 @@ def _filterPETsByLoops(loops,key,predir,fixy,iv=False):
         return
     if iv:
         aids = set(np.arange(mat.shape[0]))
-        rids = aids.difference(rids)
+        rids = sorted(aids.difference(rids))
     mat = mat[rids, ]
     foixy = predir + "/" + "-".join(key2) + ".ixy"
     joblib.dump(mat, foixy)
@@ -141,7 +141,7 @@ def filterPETsByLoops(predir, floop, outdir, cpu=1, iv=False, gap=1,both=False):
             outdir,
             meta["data"]["cis"][key]["ixy"],
             iv,
-        ) for key in loops.keys())
+        ) for key in loops.keys() if key in meta["data"]["cis"])
     else:
         #filter PETs, keep those any end overlapped with target loop anchors
         npeaks = {}
